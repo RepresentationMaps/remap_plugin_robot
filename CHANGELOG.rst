@@ -2,6 +2,11 @@
 Changelog for package remap_plugin_robot
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix ament_auto warning about headers install destination
+* Contributors: Noel Jimenez
+
 0.2.0 (2025-06-26)
 ------------------
 * fixed kb attributes using correct oro ones
