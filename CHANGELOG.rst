@@ -2,8 +2,8 @@
 Changelog for package remap_plugin_robot
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.2.2 (2026-08-27)
+------------------
 * compat lyrical
 * Contributors: Séverin Lemaignan
 
