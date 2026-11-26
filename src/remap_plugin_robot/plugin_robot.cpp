@@ -67,7 +67,7 @@ void PluginRobot::representGaze(
   semantic_map_->insertSemanticPyramid(
     fov_h_,
     fov_v_,
-    2.0,
+    fov_length_,
     gaze_direction,
     std::string("gaze_") + gaze_id,
     *regions_register_,
@@ -105,6 +105,9 @@ void PluginRobot::initialize()
   descriptor.description = "Robot gaze reference frame";
   node_ptr_->declare_parameter("plugin/robot/gaze_frame", "camera_optical_frame", descriptor);
 
+  descriptor.description = "Length of the robot's camera frustum region (m)";
+  node_ptr_->declare_parameter("plugin/robot/fov_length", 2.0, descriptor);
+
   descriptor.description = "Robot presence reference frame";
   node_ptr_->declare_parameter("plugin/robot/presence_frame", "base_link", descriptor);
 
@@ -113,6 +116,7 @@ void PluginRobot::initialize()
   robot_presence_frame_ = node_ptr_->get_parameter("plugin/robot/presence_frame").as_string();
   robot_presence_frame_ = node_ptr_->get_parameter("plugin/robot/presence_frame").as_string();
   fixed_frame_ = node_ptr_->get_parameter("fixed_frame").as_string();
+  fov_length_ = node_ptr_->get_parameter("plugin/robot/fov_length").as_double();
 
   this->pushFact(robot_name_ + " rdf:type Robot");
 

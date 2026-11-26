@@ -76,6 +76,8 @@ public:
 
   void storeEntitiesRelationships(
     std::map<std::string, std::map<std::string, std::string>> relationships_matrix);
+
+  double fov_length_ = 2.0;
 };
 }    // namespace plugins
 }  // namespace remap
