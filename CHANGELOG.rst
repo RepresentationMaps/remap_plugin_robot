@@ -2,8 +2,8 @@
 Changelog for package remap_plugin_robot
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.4.0 (2026-11-27)
+------------------
 * robot: perspective-taking facts without region-only entities
   - `oro:sees`/`oro:isIn` no longer have `gaze_*` regions as objects, and a
     head sphere `face_<agent>` (remap_plugin_faces) stands for the agent:
