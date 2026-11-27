@@ -2,8 +2,8 @@
 Changelog for package remap_plugin_robot
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.3.0 (2026-11-27)
+------------------
 * robot: camera frustum length parameter (plugin/robot/fov_length)
   Hard-coded at 2 m before; rebuilt every cycle, its volume dominates the grid
   at fine voxel sizes. Default unchanged (2.0 m).
