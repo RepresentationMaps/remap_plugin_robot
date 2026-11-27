@@ -2,6 +2,20 @@
 Changelog for package remap_plugin_robot
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* robot: perspective-taking facts without region-only entities
+  - `oro:sees`/`oro:isIn` no longer have `gaze_*` regions as objects, and a
+    head sphere `face_<agent>` (remap_plugin_faces) stands for the agent:
+    `reachy oro:sees alice` (no more `reachy oro:sees face_alice`, from which
+    the reasoner inferred types for the regions);
+  - the robot never sees itself;
+  - `<robot> oro:looksAt <X>`: the one seen entity nearest the camera's
+    optical axis, within the new `plugin/robot/attention_aperture` (0.25 rad
+    full angle), by a read-only probe of the map's voxels in that cone;
+  - incremental revision on the fact strings themselves.
+* README: regions, facts, parameters
+
 0.3.0 (2026-11-27)
 ------------------
 * robot: camera frustum length parameter (plugin/robot/fov_length)

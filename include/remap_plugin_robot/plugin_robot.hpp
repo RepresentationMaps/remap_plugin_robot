@@ -21,6 +21,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <set>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -56,8 +57,12 @@ private:
   float fov_v_;
   bool fov_set_;
 
-  std::unordered_set<std::string> in_fov_entities_;
-  std::unordered_set<std::string> presence_entities_;
+  // the camera this cycle (gaze_<robot>'s apex and optical axis)
+  bool has_camera_ = false;
+  openvdb::Vec3d camera_origin_;
+  openvdb::Vec3d camera_axis_;
+
+  std::set<std::string> facts_;   // currently asserted (sees/looksAt/isIn)
 
   void representGaze(
     const geometry_msgs::msg::TransformStamped & gaze_transform,
@@ -78,6 +83,7 @@ public:
     std::map<std::string, std::map<std::string, std::string>> relationships_matrix);
 
   double fov_length_ = 2.0;
+  double attention_aperture_ = 0.25;
 };
 }    // namespace plugins
 }  // namespace remap
